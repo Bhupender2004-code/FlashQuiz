@@ -1,0 +1,112 @@
+<resources>
+    <string name="app_name">Flashcard Quiz</string>
+    <string name="app_full_title">Flashcard Quiz</string>
+    <string name="welcome_subtitle">Master every concept one card at a time. Review, organize, and track your study progress.</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_manage">Manage</string>
+
+    <!-- Dashboard -->
+    <string name="total_flashcards_label">Total Cards</string>
+    <string name="completed_flashcards_label">Completed</string>
+    <string name="mastery_progress_label">Study Progress</string>
+    <string name="start_learning">Start Learning</string>
+    <string name="add_new_flashcard">Add New Flashcard</string>
+    <string name="recent_flashcards">Recent Flashcards</string>
+    <string name="view_all">View All</string>
+
+    <!-- Learning Screen -->
+    <string name="study_mode_title">Study Session</string>
+    <string name="question_badge">QUESTION</string>
+    <string name="answer_badge">ANSWER</string>
+    <string name="show_answer">Show Answer</string>
+    <string name="show_question">Show Question</string>
+    <string name="previous_card">Previous</string>
+    <string name="next_card">Next</string>
+    <string name="tap_card_hint">Tap card or button to flip</string>
+    <string name="mark_completed">Mark Completed</string>
+    <string name="completed_status">Completed</string>
+    <string name="deck_complete_title">Session Complete!</string>
+    <string name="deck_complete_message">You have reviewed all %1$d flashcards in this deck. Great job keeping up your momentum!</string>
+    <string name="review_again">Review Again</string>
+    <string name="back_to_dashboard">Back to Home</string>
+    <string name="finish_deck">Finish</string>
+
+    <!-- Management Screen -->
+    <string name="manage_title">Manage Flashcards</string>
+    <string name="search_placeholder">Search by question, answer, or category…</string>
+    <string name="clear_search">Clear search</string>
+    <string name="clear_filters">Show All Cards</string>
+    <string name="filter_all">All</string>
+    <string name="reset_samples">Reset Samples</string>
+    <string name="reset_dialog_title">Restore Sample Flashcards?</string>
+    <string name="reset_dialog_message">This will replace your current deck with the 8 starter sample flashcards. Any custom cards and progress will be removed.</string>
+    <string name="reset_confirm_replace">Restore Defaults</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+
+    <!-- Add / Edit Form -->
+    <string name="create_flashcard_title">Add New Flashcard</string>
+    <string name="edit_flashcard_title">Edit Flashcard</string>
+    <string name="question_label">Question</string>
+    <string name="question_placeholder">Enter the study question…</string>
+    <string name="answer_label">Answer</string>
+    <string name="answer_placeholder">Enter the clear answer…</string>
+    <string name="category_label">Category (Optional)</string>
+    <string name="category_placeholder">e.g. HTML &amp; CSS, JavaScript, General</string>
+    <string name="save_flashcard">Save Flashcard</string>
+    <string name="update_flashcard">Update Flashcard</string>
+    <string name="error_empty_question">Please enter a question.</string>
+    <string name="error_empty_answer">Please enter an answer.</string>
+    <string name="error_question_too_long">Question must be 300 characters or fewer.</string>
+    <string name="error_answer_too_long">Answer must be 1000 characters or fewer.</string>
+    <string name="error_category_too_long">Category must be 40 characters or fewer.</string>
+    <string name="error_duplicate_question">A flashcard with this question already exists.</string>
+    <string name="error_card_not_found">This flashcard no longer exists and could not be updated.</string>
+
+    <!-- Delete Confirmation -->
+    <string name="delete_dialog_title">Delete Flashcard?</string>
+    <string name="delete_dialog_message">Are you sure you want to permanently delete this flashcard?</string>
+
+    <!-- Empty, Loading & Error States -->
+    <string name="empty_deck_title">No Flashcards Yet</string>
+    <string name="empty_deck_subtitle">Create your first flashcard or restore the starter deck to begin studying.</string>
+    <string name="empty_search_title">No Matching Flashcards</string>
+    <string name="empty_search_subtitle">Try adjusting your search query or selecting a different category filter.</string>
+    <string name="loading_flashcards">Loading your flashcards…</string>
+    <string name="error_load_title">Could Not Load Flashcards</string>
+    <string name="error_load_subtitle">Something went wrong reading your local flashcard deck.</string>
+    <string name="retry">Retry</string>
+
+    <!-- Progress Screen -->
+    <string name="progress_title">Your Study Progress</string>
+    <string name="progress_subtitle">Track mastery across categories and focus on cards that need review.</string>
+    <string name="progress_overall_mastery">Overall Mastery</string>
+    <string name="progress_cards_mastered">%1$d of %2$d cards mastered</string>
+    <string name="progress_remaining_label">To Review</string>
+    <string name="progress_categories_label">Categories</string>
+    <string name="progress_by_category">Progress by Category</string>
+    <string name="progress_needs_review">Needs Review</string>
+    <string name="progress_practice_category">Practice</string>
+    <string name="progress_all_mastered_title">Everything Mastered!</string>
+    <string name="progress_all_mastered_subtitle">You have completed every card in your deck. Review again or add new flashcards to keep learning.</string>
+    <string name="progress_status_start">Just Getting Started</string>
+    <string name="progress_status_momentum">Building Momentum</string>
+    <string name="progress_status_nearly">Nearly Mastered</string>
+    <string name="progress_status_complete">Deck Mastered!</string>
+    <string name="progress_ring_description">Overall study mastery %1$d percent</string>
+
+    <!-- Snackbars -->
+    <string name="msg_card_added">Flashcard added successfully</string>
+    <string name="msg_card_updated">Flashcard updated successfully</string>
+    <string name="msg_card_deleted">Flashcard deleted</string>
+    <string name="msg_samples_restored">Sample flashcards restored</string>
+    <string name="msg_no_cards_to_study">Add at least one flashcard to start learning</string>
+    <string name="msg_operation_failed">Could not save changes. Please try again.</string>
+    <string name="msg_card_marked_completed">Marked as completed</string>
+    <string name="msg_card_marked_uncompleted">Marked for review</string>
+</resources>

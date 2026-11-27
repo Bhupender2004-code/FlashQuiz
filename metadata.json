@@ -1,0 +1,6 @@
+{
+  "name": "Flashcard Quiz",
+  "description": "Offline-ready Android Flashcard Quiz app for creating, organizing, studying, and tracking flashcards locally with Room.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
