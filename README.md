@@ -1,48 +1,59 @@
-# Flashcard Quiz
+# FlashQuiz
 
-**Flashcard Quiz** is a modern, offline-first Android application built with **Kotlin**, **Jetpack Compose**, **Material 3**, and **Room Database**. It helps learners create, organize, study, and track flashcard mastery across phones, foldables, and tablets in both light and dark themes.
+**FlashQuiz** is an offline-first Android flashcard study application built with **Kotlin**, **Jetpack Compose**, **Material 3**, **Room Database**, and **Preferences DataStore**. It helps learners create, organize, study, and track flashcard mastery across phones, foldables, and tablets.
 
 ## Features
 
-- **Home Dashboard**: Overview of total and completed flashcards, overall mastery progress bar, quick actions to start studying or add cards, and a recent flashcards section.
+- **Home Dashboard**: Overview of total and completed flashcards, overall progress bar, quick actions to start learning or add cards, and a recent flashcards list.
 - **Learn / Study Session**: Smooth 3D card-flip reveal animation, category filtering, previous/next navigation, explicit **Mark Completed** tracking, and a session completion summary.
-- **Progress Analytics**: Animated overall mastery ring, completed/remaining/category breakdown metrics, per-category progress bars with quick practice shortcuts, and a **Needs Review** list.
-- **Manage Flashcards**: Live search across question, answer, and category; category filter chips; add/edit flashcard validation; delete confirmation; and sample deck reset.
-- **Settings & Theme Customization**: Instant switching between Light Mode, Dark Mode, and System Default persisted with Preferences DataStore, plus Developer Information and About Application details.
-- **Responsive UI**: Adaptive navigation (`NavigationBar` on compact phones, `NavigationRail` on tablets/foldables), multi-column grids on wide screens, and accessible typography that honors system font scaling.
+- **Progress Analytics**: Overall mastery ring, completed/to-review/category counts, per-category progress bars with quick practice shortcuts, and a **Needs Review** list.
+- **Manage Flashcards**: Live search across question, answer, and category; category filter chips; input and duplicate-question validation; delete confirmation; and sample deck reset.
+- **Settings & Theme Customization**: Instant switching between **Light Mode**, **Dark Mode**, and **System Default** persisted with Preferences DataStore, alongside **Developer Information** and **About Application** details.
+- **Responsive UI**: Adaptive navigation (`NavigationBar` on compact screens, `NavigationRail` on tablets/foldables), multi-column layouts on wide viewports, dark/light theme support, and system font scaling.
 
 ## Tech Stack
 
 - **Language**: Kotlin
 - **UI**: Jetpack Compose + Material 3
 - **Architecture**: MVVM (`ViewModel`, `StateFlow`, `SharedFlow`) + Repository pattern
-- **Persistence**: Room Database (`exportSchema = true` with explicit non-destructive migrations), Jetpack Preferences DataStore, & `SharedPreferences`
+- **Persistence**: Room Database (`exportSchema = true` with non-destructive migrations) and Jetpack Preferences DataStore
 - **Concurrency**: Kotlin Coroutines & Flow
-- **Testing**: JUnit 4, Coroutines Test, Robolectric, and Compose UI Test
+- **Testing**: JUnit 4, Kotlinx Coroutines Test, AndroidX Test, and Jetpack Compose UI Test
 
-## Requirements
+## Project Configuration
 
-- **Android Studio** Meerkat (2024.3.1) or newer
-- **JDK 11** or higher (JDK 17/21 supported)
-- **Android SDK** Platform 36 (`minSdk 24`, `targetSdk 36`)
+- **Application ID**: `com.bhupendra.flashquiz`
+- **Minimum SDK**: API 24 (Android 7.0)
+- **Target / Compile SDK**: API 36
+- **JDK**: 11 or higher
+- **IDE**: Android Studio Meerkat (2024.3.1) or newer
 
-## Getting Started in Android Studio
+## Getting Started
 
-1. Open the project root directory in **Android Studio**.
-2. Wait for Gradle Sync to finish.
-3. If `debug.keystore` is not present locally and you want to use the configured debug keystore, decode it from the repository root (`base64 -d debug.keystore.base64 > debug.keystore`), or point `buildTypes.debug` to Android Studio's default debug signing configuration.
-4. Select an Android Emulator or connected physical device (API 24+).
-5. Click **Run 'app'** (`Shift + F10` on Windows/Linux, `^R` on macOS).
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Bhupender2004-code/FlashQuiz.git
+   ```
+2. Open the project root in **Android Studio** and let Gradle Sync finish.
+3. Select an Android Emulator or connected device (API 24+) and click **Run 'app'**.
 
-## Release Signing
+## Running Tests & Builds
 
-Release builds read signing parameters from environment variables so secrets are never stored in version control:
+- **Unit tests**:
+  ```bash
+  ./gradlew :app:testDebugUnitTest
+  ```
+- **Instrumented & Compose UI tests** (requires an emulator or connected device):
+  ```bash
+  ./gradlew :app:connectedDebugAndroidTest
+  ```
+- **Debug APK**:
+  ```bash
+  ./gradlew :app:assembleDebug
+  ```
 
-- `KEYSTORE_PATH`: Path to your upload `.jks` keystore file
-- `STORE_PASSWORD`: Keystore password
-- `KEY_PASSWORD`: Upload key password
+## Author & License
 
-## Running Tests
-
-- Unit tests: `./gradlew :app:testDebugUnitTest`
-- Instrumented / Compose UI tests (with device/emulator running): `./gradlew :app:connectedDebugAndroidTest`
+- **Developer**: Bhupender Singh
+- **Repository**: [github.com/Bhupender2004-code/FlashQuiz](https://github.com/Bhupender2004-code/FlashQuiz)
+- **License**: Copyright 2026 Bhupender Singh (MIT License)
