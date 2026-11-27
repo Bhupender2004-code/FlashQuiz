@@ -17,10 +17,12 @@ import androidx.compose.material.icons.filled.FolderCopy
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.FolderCopy
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +47,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -56,7 +59,9 @@ import com.bhupendra.flashquiz.ui.screens.FlashcardEditorSheet
 import com.bhupendra.flashquiz.ui.screens.LearnScreen
 import com.bhupendra.flashquiz.ui.screens.ManageScreen
 import com.bhupendra.flashquiz.ui.screens.ProgressScreen
+import com.bhupendra.flashquiz.ui.screens.SettingsScreen
 import com.bhupendra.flashquiz.ui.theme.FlashcardTheme
+import kotlinx.coroutines.flow.merge
 
 @Composable
 fun FlashcardQuizApp(
@@ -64,15 +69,21 @@ fun FlashcardQuizApp(
         factory = FlashcardViewModel.Factory(
             LocalContext.current.applicationContext as Application
         )
+    ),
+    settingsViewModel: SettingsViewModel = viewModel(
+        factory = SettingsViewModel.Factory(
+            LocalContext.current.applicationContext as Application
+        )
     )
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     var lastSnackbarIsError by remember { mutableStateOf(false) }
 
-    LaunchedEffect(viewModel) {
-        viewModel.snackbarEvents.collect { event ->
+    LaunchedEffect(viewModel, settingsViewModel) {
+        merge(viewModel.snackbarEvents, settingsViewModel.snackbarEvents).collect { event ->
             lastSnackbarIsError = event.isError
             snackbarHostState.currentSnackbarData?.dismiss()
             snackbarHostState.showSnackbar(
@@ -134,9 +145,12 @@ fun FlashcardQuizApp(
                                 label = {
                                     Text(
                                         text = stringResource(item.labelResId),
-                                        maxLines = 1
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 },
+                                alwaysShowLabel = true,
                                 modifier = Modifier.testTag(item.testTag)
                             )
                         }
@@ -244,6 +258,12 @@ fun FlashcardQuizApp(
                             onResetSamplesClick = viewModel::requestResetSamples,
                             onRetryLoad = viewModel::retryLoad
                         )
+
+                        AppTab.SETTINGS -> SettingsScreen(
+                            themeMode = themeMode,
+                            onSelectThemeMode = settingsViewModel::selectThemeMode,
+                            onBrowserLaunchFailed = settingsViewModel::onBrowserLaunchFailed
+                        )
                     }
                 }
             }
@@ -315,5 +335,12 @@ private val NavItems = listOf(
         selectedIcon = Icons.Filled.FolderCopy,
         unselectedIcon = Icons.Outlined.FolderCopy,
         testTag = "nav_manage"
+    ),
+    NavItem(
+        tab = AppTab.SETTINGS,
+        labelResId = R.string.nav_settings,
+        selectedIcon = Icons.Filled.Settings,
+        unselectedIcon = Icons.Outlined.Settings,
+        testTag = "nav_settings"
     )
 )

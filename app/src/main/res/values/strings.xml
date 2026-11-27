@@ -8,6 +8,7 @@
     <string name="nav_learn">Learn</string>
     <string name="nav_progress">Progress</string>
     <string name="nav_manage">Manage</string>
+    <string name="nav_settings">Settings</string>
 
     <!-- Dashboard -->
     <string name="total_flashcards_label">Total Cards</string>
@@ -99,6 +100,38 @@
     <string name="progress_status_nearly">Nearly Mastered</string>
     <string name="progress_status_complete">Deck Mastered!</string>
     <string name="progress_ring_description">Overall study mastery %1$d percent</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Personalize your study appearance and view application details.</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_label">App Theme</string>
+    <string name="settings_theme_subtitle">Choose how FlashQuiz looks on your device.</string>
+    <string name="settings_theme_light">Light Mode</string>
+    <string name="settings_theme_dark">Dark Mode</string>
+    <string name="settings_theme_system">System Default</string>
+    <string name="settings_theme_short_light">Light</string>
+    <string name="settings_theme_short_dark">Dark</string>
+    <string name="settings_theme_short_system">System</string>
+    <string name="settings_theme_active_status">Active: %1$s</string>
+    <string name="settings_section_developer">Developer Information</string>
+    <string name="settings_app_name">FlashQuiz</string>
+    <string name="settings_app_name_label">Application</string>
+    <string name="settings_developer_label">Developer</string>
+    <string name="settings_developer_name">Bhupender Singh</string>
+    <string name="settings_version_label">Version</string>
+    <string name="settings_description_label">Description</string>
+    <string name="settings_app_description">An offline-first flashcard study app built with Kotlin, Jetpack Compose, Material 3, and Room to help learners create, organize, and master concepts.</string>
+    <string name="settings_github_label">GitHub Repository</string>
+    <string name="settings_github_url">https://github.com/Bhupender2004-code/FlashQuiz</string>
+    <string name="settings_open_repository_action">Open repository in browser</string>
+    <string name="settings_section_about">About Application</string>
+    <string name="settings_copyright_label">Copyright</string>
+    <string name="settings_copyright_text">Copyright 2026 Bhupender Singh (MIT License)</string>
+    <string name="settings_open_source_label">Open-Source Repository</string>
+    <string name="settings_open_source_subtitle">View source code and releases on GitHub</string>
+    <string name="error_no_browser_available">No web browser found on this device to open the link.</string>
+    <string name="error_theme_save_failed">Could not save theme preference. Please try again.</string>
 
     <!-- Snackbars -->
     <string name="msg_card_added">Flashcard added successfully</string>

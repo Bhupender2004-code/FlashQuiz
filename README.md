@@ -8,6 +8,7 @@
 - **Learn / Study Session**: Smooth 3D card-flip reveal animation, category filtering, previous/next navigation, explicit **Mark Completed** tracking, and a session completion summary.
 - **Progress Analytics**: Animated overall mastery ring, completed/remaining/category breakdown metrics, per-category progress bars with quick practice shortcuts, and a **Needs Review** list.
 - **Manage Flashcards**: Live search across question, answer, and category; category filter chips; add/edit flashcard validation; delete confirmation; and sample deck reset.
+- **Settings & Theme Customization**: Instant switching between Light Mode, Dark Mode, and System Default persisted with Preferences DataStore, plus Developer Information and About Application details.
 - **Responsive UI**: Adaptive navigation (`NavigationBar` on compact phones, `NavigationRail` on tablets/foldables), multi-column grids on wide screens, and accessible typography that honors system font scaling.
 
 ## Tech Stack
@@ -15,7 +16,7 @@
 - **Language**: Kotlin
 - **UI**: Jetpack Compose + Material 3
 - **Architecture**: MVVM (`ViewModel`, `StateFlow`, `SharedFlow`) + Repository pattern
-- **Persistence**: Room Database (`exportSchema = true` with explicit non-destructive migrations) & `SharedPreferences`
+- **Persistence**: Room Database (`exportSchema = true` with explicit non-destructive migrations), Jetpack Preferences DataStore, & `SharedPreferences`
 - **Concurrency**: Kotlin Coroutines & Flow
 - **Testing**: JUnit 4, Coroutines Test, Robolectric, and Compose UI Test
 

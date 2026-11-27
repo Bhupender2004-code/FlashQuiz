@@ -30,7 +30,8 @@ enum class AppTab {
     DASHBOARD,
     LEARN,
     PROGRESS,
-    MANAGE
+    MANAGE,
+    SETTINGS
 }
 
 data class CategoryProgress(
